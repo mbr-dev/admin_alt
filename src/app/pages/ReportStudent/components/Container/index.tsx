@@ -9,6 +9,7 @@ import { Box6AttentionEmotion } from "../Box6AttentionEmotion";
 import { Box7AltSessions } from "../Box7AltSessions";
 import { Box8TechnicalIaReport } from "../Box8TechnicalIaReport";
 import { Box9ABAReport } from "../Box9ABAReport";
+import { BoxInitialForm } from "../BoxInitialForm";
 import { ReportSidebar } from "../ReportSidebar";
 import { DEFAULT_REPORT_SECTION, type ReportSectionId } from "../reportSections";
 import { Student } from "@/data/services";
@@ -103,6 +104,7 @@ export function Container() {
                   <Box1Profile data={studentPayload} variant="personal-cid" />
                 ) : null}
                 {activeSection === "guardian" ? <Box1Profile data={studentPayload} variant="guardian" /> : null}
+                {activeSection === "initial-form" ? <BoxInitialForm key={reportUserId} idUsuario={reportUserId} /> : null}
                 {activeSection === "support-result" ? <Box2SessionCharts idUsuario={reportUserId} /> : null}
                 {activeSection === "areas" ? <Box3SessionCharts idUsuario={reportUserId} /> : null}
                 {activeSection === "attention-emotion" ? <Box6AttentionEmotion idUsuario={reportUserId} /> : null}

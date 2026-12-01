@@ -1,6 +1,8 @@
 import * as S from "./styles";
 import { useHome } from "../../../hook";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { FaUserPlus } from "react-icons/fa6";
 import { HomeService } from "@/data/models";
 import { formatResponsibleDate, getChildInitials } from "../format";
 
@@ -14,6 +16,7 @@ function activityLabel(activity: HomeService.IResponsibleHomeChildActivity): str
 
 export function ResponsibleChildren() {
   const { t, i18n } = useTranslation("home");
+  const navigate = useNavigate();
   const homeContext = useHome();
 
   if (homeContext.isLoading) {
@@ -34,7 +37,16 @@ export function ResponsibleChildren() {
     <S.Section aria-label={t("responsible_children_linked")}>
       <S.Title>{t("responsible_children_linked")}</S.Title>
       {children.length === 0 ? (
-        <S.Empty>{t("responsible_empty_children")}</S.Empty>
+        <S.EmptyCard>
+          <S.EmptyIcon aria-hidden>
+            <FaUserPlus />
+          </S.EmptyIcon>
+          <S.EmptyTitle>{t("responsible_empty_child_title")}</S.EmptyTitle>
+          <S.EmptySubtitle>{t("responsible_empty_child_subtitle")}</S.EmptySubtitle>
+          <S.RegisterButton type="button" onClick={() => navigate("/child-registration")}>
+            {t("responsible_register_child")}
+          </S.RegisterButton>
+        </S.EmptyCard>
       ) : (
         <S.Grid>
           {children.map((child) => {

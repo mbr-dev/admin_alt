@@ -5,6 +5,7 @@ import {
   FaCalendarDays,
   FaChartColumn,
   FaChartSimple,
+  FaClipboardList,
   FaIdCard,
   FaRobot,
   FaUserGroup,
@@ -22,6 +23,7 @@ type Props = {
 const ITEMS: { id: ReportSectionId; labelKey: string; Icon: IconType }[] = [
   { id: "personal-cid", labelKey: "nav_personal_cid", Icon: FaIdCard },
   { id: "guardian", labelKey: "nav_guardian", Icon: FaUserGroup },
+  { id: "initial-form", labelKey: "nav_initial_form", Icon: FaClipboardList },
   { id: "support-result", labelKey: "nav_support_result", Icon: FaChartSimple },
   { id: "areas", labelKey: "nav_areas", Icon: FaChartSimple },
   { id: "attention-emotion", labelKey: "nav_attention_emotion", Icon: FaChartSimple },
@@ -58,7 +60,7 @@ export function ReportSidebar({ alunoNome, activeId, onSelect }: Props) {
               <S.NavIcon aria-hidden>
                 <Icon />
               </S.NavIcon>
-              <span className="min-w-0 flex-1 leading-snug">{t(labelKey)}</span>
+              <S.NavLabel>{t(labelKey)}</S.NavLabel>
             </S.NavButton>
           );
         })}

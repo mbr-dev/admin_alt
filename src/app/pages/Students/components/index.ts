@@ -9,3 +9,4 @@ export { StudentData } from "./StudentData";
 export { Coordinator } from "./Coordinator";
 export { FormStudent } from "./FormStudent";
 export { BlockAccessModal } from "./BlockAccessModal";
+export { CreateNotificationModal } from "./CreateNotificationModal";

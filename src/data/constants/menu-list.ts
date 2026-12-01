@@ -65,6 +65,12 @@ export const MENU_LIST: IMENU_LIST[] = [
         hierarchy: [UserRole.SECRETARY, UserRole.ADMIN, UserRole.TEACHER, UserRole.COORDINATOR]
       },
       {
+        id: 8,
+        route: "/child-registration",
+        name: "management_child_registration",
+        hierarchy: [UserRole.RESPONSIBLE]
+      },
+      {
         id: 5,
         route: "/groups",
         name: "management_groups",

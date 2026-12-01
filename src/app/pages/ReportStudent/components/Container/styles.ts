@@ -48,11 +48,13 @@ lg:items-stretch
 lg:gap-6
 `;
 
-/** Painel direito: única área com scroll vertical. */
+/** Painel direito: altura limitada. Seções longas rolam aqui; o formulário rola no próprio card. */
 export const ContentScroll = tw.div`
+flex
 min-h-0
 flex-1
 h-full
+flex-col
 overflow-y-auto
 overflow-x-hidden
 pr-1

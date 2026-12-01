@@ -1,27 +1,47 @@
 import { Select, StudentService } from "@/data/models";
 import { useStorage } from "@/data/hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Student } from "@/data/services";
+import { Home, Student } from "@/data/services";
+import { UserRole } from "@/data/constants/user-roles";
+import { useTranslation } from "react-i18next";
 import { useIndicators } from "../../../hook";
 
 export const useModal = () => {
+  const { t } = useTranslation("indicators");
   const { getData } = useStorage();
   const indicatorsContext = useIndicators();
   const { getAllStudentsNetwork } = Student();
+  const { getResponsibleDatasForHomeALTClinic } = Home();
 
   const [students, setStudents] = useState<Select.ISelect>({ list: [], selected: "" });
   const [loadLabel, setLoadLabel] = useState<boolean>(false);
   const getDataRef = useRef(getData);
   const getAllStudentsNetworkRef = useRef(getAllStudentsNetwork);
+  const getResponsibleDatasRef = useRef(getResponsibleDatasForHomeALTClinic);
+  const studentLabelRef = useRef(t("student"));
 
   useEffect(() => {
     getDataRef.current = getData;
     getAllStudentsNetworkRef.current = getAllStudentsNetwork;
-  }, [getData, getAllStudentsNetwork]);
+    getResponsibleDatasRef.current = getResponsibleDatasForHomeALTClinic;
+    studentLabelRef.current = t("student");
+  }, [getData, getAllStudentsNetwork, getResponsibleDatasForHomeALTClinic, t]);
   //Função que busca os alunos pela rede
   const fetchData = useCallback(async () => {
     try {
       setLoadLabel(true);
+
+      if (Number(getDataRef.current("hierarquia")) === UserRole.RESPONSIBLE) {
+        const data = await getResponsibleDatasRef.current();
+        const children = (data?.filhos_vinculados ?? []).filter((child) => Number(child.id_paciente) > 0);
+        const formatResponse = children.map((child) => ({
+          id: String(child.id_paciente),
+          label: child.nome?.trim() || studentLabelRef.current,
+        }));
+
+        setStudents((prev) => ({ ...prev, list: formatResponse }));
+        return;
+      }
 
       const networkIdRaw = getDataRef.current("id_rede") || getDataRef.current("id_unidade_rede");
       const networkId = Number(networkIdRaw);

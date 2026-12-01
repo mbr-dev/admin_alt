@@ -46,6 +46,9 @@ import classes_es from "./classes/es.json";
 import altLogs_ptBR from "./altLogs/pt-BR.json";
 import altLogs_en from "./altLogs/en.json";
 import altLogs_es from "./altLogs/es.json";
+import childRegistration_ptBR from "./childRegistration/pt-BR.json";
+import childRegistration_en from "./childRegistration/en.json";
+import childRegistration_es from "./childRegistration/es.json";
 
 export {
   profile_ptBR,
@@ -96,4 +99,7 @@ export {
   altLogs_ptBR,
   altLogs_en,
   altLogs_es,
+  childRegistration_ptBR,
+  childRegistration_en,
+  childRegistration_es,
 };

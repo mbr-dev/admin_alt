@@ -24,7 +24,7 @@ export function Student() {
     async (id_rede: number, page = 1, limit = 10, nome = "") => {
       try {
         const nomeQuery = nome ? `&nome=${encodeURIComponent(nome)}` : "";
-        const { data } = await api.get(`student/getAllStudentsNetwork/${id_rede}?page=${page}&limit=${limit}${nomeQuery}&status=all`);
+        const { data } = await api.get(`student/getAllStudentsNetwork/${id_rede}?page=${page}&limit=${limit}${nomeQuery}&status=all&responsavel=true`);
         if (data) return data;
         return {} as StudentService.IStudent;
       } catch (error) {

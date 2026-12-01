@@ -1,9 +1,9 @@
 import * as S from "./styles";
-import { Animations, BlockAccessModal, FormStudent, ModalShow } from "..";
+import { Animations, BlockAccessModal, CreateNotificationModal, FormStudent, ModalShow } from "..";
 import { useStudents } from "../../hook";
 import { StudentService } from "@/data/models";
 import { ChangeEvent, KeyboardEvent, useCallback, useState } from "react";
-import { FaBan, FaChartSimple, FaEnvelope, FaMagnifyingGlass, FaPenToSquare, FaUnlock } from "react-icons/fa6";
+import { FaBan, FaBell, FaChartSimple, FaEnvelope, FaMagnifyingGlass, FaPenToSquare, FaUnlock } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { FloatingAddButton, Pagination } from "@/components/template";
 import { encryptJS } from "@/lib/utils";
@@ -51,6 +51,7 @@ export function Container() {
   const [showForm, setShowForm] = useState<boolean>(false);
   const [studentToEdit, setStudentToEdit] = useState<StudentService.IStudent | null>(null);
   const [studentToBlock, setStudentToBlock] = useState<StudentService.IStudent | null>(null);
+  const [studentToNotify, setStudentToNotify] = useState<StudentService.IStudent | null>(null);
   const [searchName, setSearchName] = useState<string>("");
 
   const handleSearch = () => {
@@ -102,6 +103,9 @@ export function Container() {
             await studentsContext.fetchData();
           }}
         />
+      ) : null}
+      {studentToNotify ? (
+        <CreateNotificationModal student={studentToNotify} onClose={() => setStudentToNotify(null)} />
       ) : null}
       <Animations />
 
@@ -187,6 +191,20 @@ export function Container() {
                               {resendingUserId === student.id_usuario ? t("resend_email_sending") : t("resend_email_button")}
                             </S.CardActionButton>
                           ) : null}
+                          <S.ActionTooltipWrap>
+                            <S.CardActionButton
+                              type="button"
+                              aria-label={t("create_notification_aria", { name: student.nome })}
+                              aria-describedby={`create-notification-hint-${student.id}`}
+                              onClick={() => setStudentToNotify(student)}
+                            >
+                              <FaBell aria-hidden />
+                              {t("create_notification")}
+                            </S.CardActionButton>
+                            <S.ActionTooltip id={`create-notification-hint-${student.id}`}>
+                              {t("create_notification_hint")}
+                            </S.ActionTooltip>
+                          </S.ActionTooltipWrap>
                           <S.CardActionButton
                             type="button"
                             aria-label={t("view_report_aria", { name: student.nome })}

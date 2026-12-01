@@ -6,6 +6,7 @@ export { Classes } from "./Classes";
 export { Profile } from "./Profile";
 export { Support } from "./Support";
 export { Students } from "./Students";
+export { ChildRegistration } from "./ChildRegistration";
 export { ReportStudent } from "./ReportStudent";
 export { AltSession } from "./AltSession";
 export { AltLogs } from "./AltLogs";

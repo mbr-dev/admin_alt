@@ -10,8 +10,8 @@ export function Responsible() {
     <S.Container>
       <S.Main>
         <WelcomeHero gladKey="responsible_welcome_glad" subtitleKeys={["responsible_welcome_subtitle"]} />
-        <ResponsibleSummary />
         <ResponsibleChildren />
+        <ResponsibleSummary />
         <ResponsiblePanels />
         <ResponsibleMessage />
       </S.Main>

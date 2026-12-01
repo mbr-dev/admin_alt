@@ -14,7 +14,9 @@ bg-white
 p-4
 shadow-sm
 
+lg:h-fit
 lg:w-[272px]
+lg:self-start
 `;
 
 export const IdentityBlock = tw.div`
@@ -61,6 +63,12 @@ ${(p) =>
   p.$active
     ? "bg-[#ec5691]/10 text-[#f21a6f] ring-1 ring-[#ec5691]/30"
     : "text-mbr-gray-30 hover:bg-mbr-gray-20/80"}
+`;
+
+export const NavLabel = tw.span`
+min-w-0
+flex-1
+leading-snug
 `;
 
 export const NavIcon = tw.span`

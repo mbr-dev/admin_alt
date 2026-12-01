@@ -239,6 +239,37 @@ flex-col
 gap-2
 `;
 
+export const ActionTooltipWrap = tw.div`
+group
+relative
+w-full
+`;
+
+export const ActionTooltip = tw.span`
+pointer-events-none
+absolute
+bottom-full
+left-1/2
+z-20
+mb-2
+w-max
+max-w-[14rem]
+-translate-x-1/2
+rounded-md
+bg-black
+px-2
+py-1
+text-center
+text-xs
+font-medium
+leading-snug
+text-white
+opacity-0
+
+group-hover:opacity-100
+group-focus-within:opacity-100
+`;
+
 export const CardActionButton = tw.button`
 flex
 w-full

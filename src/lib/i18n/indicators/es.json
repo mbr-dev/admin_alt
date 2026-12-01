@@ -9,6 +9,7 @@
   "confirm": "Confirmar",
   "select": "Seleccione el tipo de informe",
   "empty": "¡No se encontró información!",
+  "responsible_no_child": "Ningún niño vinculado para mostrar el informe.",
   "back": "Volver",
   "button0": "Progreso y Consolidación",
   "button1": "Rendimiento detallado",

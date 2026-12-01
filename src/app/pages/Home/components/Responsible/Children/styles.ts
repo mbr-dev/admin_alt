@@ -153,16 +153,68 @@ text-sm
 text-[#3A393A]/70
 `;
 
-export const Empty = tw.p`
+export const EmptyCard = tw.article`
 w-full
+flex
+flex-col
+items-start
+gap-3
 rounded-2xl
-bg-white
-px-4
-py-8
-text-center
-text-sm
-text-[#3A393A]/70
+bg-[#FDF2F5]
+p-4
 shadow-sm
+
+md:p-5
+md:gap-4
+`;
+
+export const EmptyIcon = tw.span`
+flex
+items-center
+justify-center
+w-12
+h-12
+rounded-full
+shrink-0
+bg-[#FBDBE3]
+text-[#E72766]
+text-xl
+
+md:w-14
+md:h-14
+md:text-2xl
+`;
+
+export const EmptyTitle = tw.h3`
+text-base
+font-bold
+text-[#3A393A]
+
+md:text-lg
+`;
+
+export const EmptySubtitle = tw.p`
+text-sm
+text-[#3A393A]/80
+m-0
+
+md:text-base
+`;
+
+export const RegisterButton = tw.button`
+mt-1
+px-4
+py-2
+rounded-lg
+bg-[#E72766]
+text-white
+text-sm
+font-semibold
+cursor-pointer
+
+md:text-base
+md:px-5
+md:py-3
 `;
 
 export const SkeletonCard = tw.div`

@@ -1,6 +1,7 @@
 export type ReportSectionId =
   | "personal-cid"
   | "guardian"
+  | "initial-form"
   | "support-result"
   | "areas"
   | "attention-emotion"

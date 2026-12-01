@@ -9,6 +9,7 @@
   "confirm": "Confirm",
   "select": "Select the report type",
   "empty": "No information found!",
+  "responsible_no_child": "No linked child to show the report.",
   "back": "Back",
   "button0": "Progress and Consolidation",
   "button1": "Detailed Performance",

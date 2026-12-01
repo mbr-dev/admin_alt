@@ -30,6 +30,7 @@ i18n
         altSession: lg.altSession_ptBR,
         classes: lg.classes_ptBR,
         altLogs: lg.altLogs_ptBR,
+        childRegistration: lg.childRegistration_ptBR,
       },
       en: {
         common: lg.common_en,
@@ -48,6 +49,7 @@ i18n
         altSession: lg.altSession_en,
         classes: lg.classes_en,
         altLogs: lg.altLogs_en,
+        childRegistration: lg.childRegistration_en,
       },
       es: {
         common: lg.common_es,
@@ -66,6 +68,7 @@ i18n
         altSession: lg.altSession_es,
         classes: lg.classes_es,
         altLogs: lg.altLogs_es,
+        childRegistration: lg.childRegistration_es,
       },
     },
     supportedLngs: [...SUPPORTED_LANGUAGES],
@@ -87,6 +90,7 @@ i18n
       "altSession",
       "classes",
       "altLogs",
+      "childRegistration",
     ],
     defaultNS: "common",
     interpolation: { escapeValue: false },

@@ -44,3 +44,9 @@ export interface IGetUserNotificationsResponse {
     nao_lida: INotificationListMeta;
   };
 }
+
+export interface ICountNotificationResponse {
+  data?: number;
+  count?: number;
+  success?: boolean;
+}

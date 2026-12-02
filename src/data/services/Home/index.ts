@@ -2,6 +2,28 @@ import { useCallback } from "react";
 import { useApi } from "@/data/hooks";
 import { HomeService } from "@/data/models";
 
+let responsibleFreeSlots: number | null = null;
+
+export function getCachedResponsibleFreeSlots() {
+  return responsibleFreeSlots;
+}
+
+export function rememberResponsibleFreeSlots(value: number) {
+  responsibleFreeSlots = Number.isFinite(value) ? Math.max(0, Math.trunc(value)) : 0;
+}
+
+function normalizeResponsibleHomeData(
+  data: HomeService.IGetResponsibleDatasForHomeALTClinic
+): HomeService.IGetResponsibleDatasForHomeALTClinic {
+  const slots = Number(data.vagas_livres);
+  const normalized = {
+    ...data,
+    vagas_livres: Number.isFinite(slots) ? Math.max(0, Math.trunc(slots)) : 0,
+  };
+  rememberResponsibleFreeSlots(normalized.vagas_livres);
+  return normalized;
+}
+
 export function Home() {
   const { api, get_error } = useApi();
 
@@ -40,7 +62,7 @@ export function Home() {
   const getResponsibleDatasForHomeALTClinic = useCallback(async (): Promise<HomeService.IGetResponsibleDatasForHomeALTClinic | null> => {
     try {
       const { data } = await api.get<HomeService.IGetResponsibleDatasForHomeALTClinicResponse>("home/getResponsibleDatasForHomeALTClinic");
-      if (data?.data) return data.data;
+      if (data?.data) return normalizeResponsibleHomeData(data.data);
       return null;
     } catch (error) {
       console.log(get_error(error));

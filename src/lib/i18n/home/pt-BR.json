@@ -67,6 +67,9 @@
   "responsible_empty_child_title": "Você ainda não cadastrou uma criança!",
   "responsible_empty_child_subtitle": "Para acompanhar o progresso e acessar os relatórios, adicione seu filho(a) ou outro dependente.",
   "responsible_register_child": "+ cadastrar criança",
+  "responsible_no_slots": "Não há vagas disponíveis para cadastrar uma nova criança. Você pode editar as informações das crianças já vinculadas.",
+  "responsible_edit_child": "Editar informações",
+  "responsible_edit_child_aria": "Editar informações de {{name}}",
   "responsible_child_fallback": "Criança",
   "responsible_latest_activities": "Últimas atividades",
   "responsible_empty_activities": "Nenhuma atividade recente.",
@@ -79,6 +82,8 @@
   "responsible_panels_loading": "Carregando sessões e avisos",
   "responsible_empty_notices": "Nenhum aviso recente.",
   "responsible_notice_new": "Novo",
+  "responsible_notice_open": "Ver aviso: {{title}}",
+  "responsible_notice_close": "Fechar",
   "responsible_message_title": "Cada conquista importa!",
   "responsible_message_subtitle": "O acompanhamento diário ajuda a fortalecer o desenvolvimento e valorizar cada progresso."
 }

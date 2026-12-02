@@ -10,6 +10,8 @@
   "learning": "Learning",
   "learning_literacy": "Literacy",
   "profile": "Profile",
+  "notifications": "Notifications",
+  "notifications_aria": "Notifications, {{count}} unread",
   "go_to_profile": "Go to profile",
   "support": "Support",
   "language": "Change language",

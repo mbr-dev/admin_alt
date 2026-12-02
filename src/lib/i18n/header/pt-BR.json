@@ -10,6 +10,8 @@
   "learning": "Aprendizado",
   "learning_literacy": "Alfabetização",
   "profile": "Perfil",
+  "notifications": "Notificações",
+  "notifications_aria": "Notificações, {{count}} não lidas",
   "go_to_profile": "Ir para o perfil",
   "support": "Suporte",
   "language": "Mudar o idioma",

@@ -67,6 +67,9 @@
   "responsible_empty_child_title": "¡Todavía no registraste a un niño!",
   "responsible_empty_child_subtitle": "Para acompañar el progreso y acceder a los informes, agrega a tu hijo(a) u otro dependiente.",
   "responsible_register_child": "+ registrar niño",
+  "responsible_no_slots": "No hay vacantes para registrar a un nuevo niño. Puede editar la información de los niños ya vinculados.",
+  "responsible_edit_child": "Editar información",
+  "responsible_edit_child_aria": "Editar información de {{name}}",
   "responsible_child_fallback": "Niño",
   "responsible_latest_activities": "Últimas actividades",
   "responsible_empty_activities": "Ninguna actividad reciente.",
@@ -79,6 +82,8 @@
   "responsible_panels_loading": "Cargando sesiones y avisos",
   "responsible_empty_notices": "Ningún aviso reciente.",
   "responsible_notice_new": "Nuevo",
+  "responsible_notice_open": "Ver aviso: {{title}}",
+  "responsible_notice_close": "Cerrar",
   "responsible_message_title": "¡Cada logro importa!",
   "responsible_message_subtitle": "El seguimiento diario ayuda a fortalecer el desarrollo y a valorar cada progreso."
 }

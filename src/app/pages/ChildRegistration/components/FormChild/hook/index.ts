@@ -1,8 +1,10 @@
 import { Form, Login, Unit, User } from "@/data/services";
+import { getCachedResponsibleFreeSlots, rememberResponsibleFreeSlots } from "@/data/services/Home";
 import { FormService } from "@/data/models";
 import { UserRole } from "@/data/constants/user-roles";
 import { useMain, useStorage, useToast } from "@/data/hooks";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   answersFromQuestions,
@@ -38,11 +40,13 @@ export interface IAccessStep {
 
 export type IRegistrationStep = ITopicStep | IAccessStep;
 
-export function useFormChild() {
+export function useFormChild(patientUserId = 0, patientUsername = "") {
   const { t } = useTranslation("childRegistration");
+  const navigate = useNavigate();
   const { toast } = useToast();
   const { setLoad } = useMain();
   const { getData } = useStorage();
+  const isEditMode = patientUserId > 0;
   const { getPerguntas, saveRespostas } = Form();
   const { checkUsername } = User();
   const { getAllUnitByNetworkIdPaged, getUnitById } = Unit();
@@ -71,8 +75,10 @@ export function useFormChild() {
   const getAllUnitByNetworkIdPagedRef = useRef(getAllUnitByNetworkIdPaged);
   const getUnitByIdRef = useRef(getUnitById);
   const getUserUnitAndIdByIdUserRef = useRef(getUserUnitAndIdByIdUser);
+  const patientUserIdRef = useRef(patientUserId);
 
   getDataRef.current = getData;
+  patientUserIdRef.current = patientUserId;
   getPerguntasRef.current = getPerguntas;
   getAllUnitByNetworkIdPagedRef.current = getAllUnitByNetworkIdPaged;
   getUnitByIdRef.current = getUnitById;
@@ -89,14 +95,16 @@ export function useFormChild() {
     const accessStep: IAccessStep = { key: APP_ACCESS_STEP_KEY, kind: "access", label: t("step_access") };
     const authorizationIndex = topicSteps.findIndex((step) => normalizeText(step.label).trim() === "autorizacao");
 
-    if (authorizationIndex < 0) return [...topicSteps, accessStep];
+    const steps = authorizationIndex < 0
+      ? [...topicSteps, accessStep]
+      : [
+          ...topicSteps.slice(0, authorizationIndex),
+          accessStep,
+          ...topicSteps.slice(authorizationIndex),
+        ];
 
-    return [
-      ...topicSteps.slice(0, authorizationIndex),
-      accessStep,
-      ...topicSteps.slice(authorizationIndex),
-    ];
-  }, [t, topicGroups]);
+    return isEditMode ? steps.filter((step) => step.kind !== "access") : steps;
+  }, [isEditMode, t, topicGroups]);
 
   const totalSteps = formSteps.length;
   const isFirstStep = currentStep === 0;
@@ -143,8 +151,9 @@ export function useFormChild() {
       setLoadFailed(false);
 
       try {
+        const patientId = patientUserIdRef.current;
         const [questionsResponse, unitsList] = await Promise.all([
-          getPerguntasRef.current(),
+          getPerguntasRef.current(patientId > 0 ? patientId : undefined),
           loadUnits(),
         ]);
 
@@ -176,6 +185,11 @@ export function useFormChild() {
       active = false;
     };
   }, [reloadKey]);
+
+  useEffect(() => {
+    if (!isEditMode || totalSteps === 0) return;
+    setHighestReachedStep(totalSteps - 1);
+  }, [isEditMode, totalSteps]);
 
   useEffect(() => {
     if (!hasSingleUnit) return;
@@ -421,6 +435,29 @@ export function useFormChild() {
   const handleSubmit = async () => {
     if (disabledBtn) return;
 
+    if (isEditMode) {
+      if (!verifyData()) return;
+
+      try {
+        setLoad(true);
+        setDisabledBtn(true);
+        const response = await saveRespostas({
+          id_usuario_paciente: patientUserId,
+          usuario: patientUsername.trim(),
+          senha: "",
+          respostas: buildAnswerPayload(questions, answers),
+        });
+        if (!response) return;
+
+        toast({ title: t("toast_title"), description: t("toast_success_edit"), variant: "successful" });
+        navigate("/home");
+      } finally {
+        setDisabledBtn(false);
+        setLoad(false);
+      }
+      return;
+    }
+
     if (accessStepIndex >= 0 && !(await ensureAccessCanAdvance())) {
       setCurrentStep(accessStepIndex);
       return;
@@ -442,6 +479,8 @@ export function useFormChild() {
       if (!response) return;
 
       toast({ title: t("toast_title"), description: t("toast_success"), variant: "successful" });
+      const currentSlots = getCachedResponsibleFreeSlots();
+      if (currentSlots != null) rememberResponsibleFreeSlots(currentSlots - 1);
       resetRegistration();
     } finally {
       setDisabledBtn(false);
@@ -465,6 +504,7 @@ export function useFormChild() {
     handleSubmit,
     hasQuestions,
     hasSingleUnit,
+    isEditMode,
     highestReachedStep,
     isFirstStep,
     isFormLoading,

@@ -1,5 +1,9 @@
 {
   "page_title": "Child registration",
+  "page_title_edit": "Edit information",
+  "no_slots_title": "No openings available",
+  "no_slots_description": "A new child cannot be registered. You can still edit the information of children already linked.",
+  "button_back": "Back",
   "intro_family": "Dear family: this short questionnaire (about 10 minutes) helps us get to know your child so we can plan the use of the ALT app, for inclusive literacy, from MBR Education.",
   "intro_not_diagnosis": "It is not a medical evaluation or a diagnosis. There are no right or wrong answers: what you observe at home is what matters most.",
   "intro_confidential": "Afterward, our educator will talk with you to complete some information. The data is confidential and will be used only for educational purposes.",
@@ -24,6 +28,7 @@
   "toast_user_title": "Username",
   "toast_user_valid": "Valid username {{user}}!",
   "toast_success": "Child registered successfully",
+  "toast_success_edit": "Information updated successfully",
   "validation_required": "Fill in: {{question}}",
   "validation_option": "Select an option: {{question}}",
   "validation_email": "Invalid email: {{question}}",

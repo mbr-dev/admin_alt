@@ -13,6 +13,7 @@ export { default as Trof3 } from "./trof3.svg";
 export { default as Aluno } from "./aluno.svg";
 export { default as Gestao } from "./gestao.svg";
 export { default as Perfil } from "./perfil.svg";
+export { default as Notification } from "./notification.svg";
 export { default as Suport } from "./suport.svg";
 export { default as Escola } from "./escola.svg";
 export { default as Banana } from "./banana.svg";

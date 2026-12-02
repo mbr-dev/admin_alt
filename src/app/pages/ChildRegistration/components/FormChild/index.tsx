@@ -88,9 +88,14 @@ function QuestionField({
   );
 }
 
-export function FormChild() {
+interface IFormChildProps {
+  patientUserId?: number;
+  patientUsername?: string;
+}
+
+export function FormChild({ patientUserId = 0, patientUsername = "" }: IFormChildProps) {
   const { t } = useTranslation("childRegistration");
-  const props = useFormChild();
+  const props = useFormChild(patientUserId, patientUsername);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const formTopRef = useRef<HTMLDivElement>(null);
   const skipInitialScrollRef = useRef(true);
@@ -216,7 +221,7 @@ export function FormChild() {
     <S.Container>
       <S.FormCard ref={formTopRef}>
         <S.Header>
-          <S.FormTitle>{t("page_title")}</S.FormTitle>
+          <S.FormTitle>{props.isEditMode ? t("page_title_edit") : t("page_title")}</S.FormTitle>
         </S.Header>
 
         <S.Intro>

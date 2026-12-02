@@ -19,4 +19,4 @@ export { PreferenceUser } from "./PreferenceUser";
 export { ALTDevelopmentReport } from "./ALTDevelopmentReport";
 export { ALTDevelopmentNetwork } from "./ALTDevelopmentNetwork";
 export { Form } from "./Form";
-export { Notification } from "./Notification";
+export { Notification, NOTIFICATION_COUNT_REFRESH_EVENT } from "./Notification";

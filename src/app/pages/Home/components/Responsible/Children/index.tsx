@@ -32,20 +32,34 @@ export function ResponsibleChildren() {
   }
 
   const children = homeContext.responsibleData?.filhos_vinculados ?? [];
+  const freeSlots = homeContext.responsibleData?.vagas_livres;
+  const canRegisterChild = freeSlots == null || freeSlots > 0;
+
+  const openChildEditor = (child: HomeService.IResponsibleHomeChild) => {
+    if (!child.id_usuario) return;
+    const params = new URLSearchParams({ id: String(child.id_usuario) });
+    if (child.usuario) params.set("usuario", child.usuario);
+    navigate(`/child-registration?${params.toString()}`);
+  };
 
   return (
     <S.Section aria-label={t("responsible_children_linked")}>
       <S.Title>{t("responsible_children_linked")}</S.Title>
+      {!canRegisterChild && children.length > 0 ? <S.NoSlots>{t("responsible_no_slots")}</S.NoSlots> : null}
       {children.length === 0 ? (
         <S.EmptyCard>
           <S.EmptyIcon aria-hidden>
             <FaUserPlus />
           </S.EmptyIcon>
           <S.EmptyTitle>{t("responsible_empty_child_title")}</S.EmptyTitle>
-          <S.EmptySubtitle>{t("responsible_empty_child_subtitle")}</S.EmptySubtitle>
-          <S.RegisterButton type="button" onClick={() => navigate("/child-registration")}>
-            {t("responsible_register_child")}
-          </S.RegisterButton>
+          <S.EmptySubtitle>
+            {canRegisterChild ? t("responsible_empty_child_subtitle") : t("responsible_no_slots")}
+          </S.EmptySubtitle>
+          {canRegisterChild ? (
+            <S.RegisterButton type="button" onClick={() => navigate("/child-registration")}>
+              {t("responsible_register_child")}
+            </S.RegisterButton>
+          ) : null}
         </S.EmptyCard>
       ) : (
         <S.Grid>
@@ -92,6 +106,15 @@ export function ResponsibleChildren() {
                     })}
                   </S.ActivityList>
                 )}
+                {child.id_usuario ? (
+                  <S.EditButton
+                    type="button"
+                    aria-label={t("responsible_edit_child_aria", { name })}
+                    onClick={() => openChildEditor(child)}
+                  >
+                    {t("responsible_edit_child")}
+                  </S.EditButton>
+                ) : null}
               </S.Card>
             );
           })}

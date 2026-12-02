@@ -201,6 +201,33 @@ m-0
 md:text-base
 `;
 
+export const EditButton = tw.button`
+self-start
+rounded-lg
+border
+border-[#E72766]
+bg-white
+px-3
+py-2
+text-sm
+font-semibold
+text-[#E72766]
+cursor-pointer
+
+hover:bg-[#FDF2F5]
+focus-visible:outline-none
+focus-visible:ring-2
+focus-visible:ring-[#E72766]
+`;
+
+export const NoSlots = tw.p`
+text-sm
+leading-relaxed
+text-[#3A393A]/80
+
+md:text-base
+`;
+
 export const RegisterButton = tw.button`
 mt-1
 px-4

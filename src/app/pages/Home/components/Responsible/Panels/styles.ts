@@ -133,12 +133,23 @@ ${({ $status }) => {
 }}
 `;
 
-export const NoticeRow = tw.div`
+export const NoticeRow = tw.button`
 w-full
 flex
 flex-col
+items-start
 gap-1
 py-3
+text-left
+bg-transparent
+border-0
+rounded-xl
+cursor-pointer
+
+hover:bg-[#3470B7]/5
+focus-visible:outline-none
+focus-visible:ring-2
+focus-visible:ring-[#3470B7]
 `;
 
 export const NoticeTop = tw.div`
@@ -167,9 +178,11 @@ text-[#E72766]
 `;
 
 export const NoticeMessage = tw.p`
+w-full
 text-sm
 text-[#3A393A]/80
 break-words
+line-clamp-2
 `;
 
 export const NoticeDate = tw.time`

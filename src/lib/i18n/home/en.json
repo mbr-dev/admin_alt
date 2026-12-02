@@ -67,6 +67,9 @@
   "responsible_empty_child_title": "You haven't registered a child yet!",
   "responsible_empty_child_subtitle": "To follow progress and access reports, add your child or another dependent.",
   "responsible_register_child": "+ register child",
+  "responsible_no_slots": "There are no openings to register a new child. You can still edit the information of children already linked.",
+  "responsible_edit_child": "Edit information",
+  "responsible_edit_child_aria": "Edit information for {{name}}",
   "responsible_child_fallback": "Child",
   "responsible_latest_activities": "Latest activities",
   "responsible_empty_activities": "No recent activities.",
@@ -79,6 +82,8 @@
   "responsible_panels_loading": "Loading sessions and notices",
   "responsible_empty_notices": "No recent notices.",
   "responsible_notice_new": "New",
+  "responsible_notice_open": "View notice: {{title}}",
+  "responsible_notice_close": "Close",
   "responsible_message_title": "Every achievement matters!",
   "responsible_message_subtitle": "Daily follow-up helps strengthen development and value every step of progress."
 }

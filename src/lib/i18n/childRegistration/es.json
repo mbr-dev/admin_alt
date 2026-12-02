@@ -1,5 +1,9 @@
 {
   "page_title": "Registro del niño",
+  "page_title_edit": "Editar información",
+  "no_slots_title": "Sin vacantes disponibles",
+  "no_slots_description": "No es posible registrar a un nuevo niño. Puede editar la información de los niños ya vinculados.",
+  "button_back": "Volver",
   "intro_family": "Estimada familia: este cuestionario breve (unos 10 minutos) nos ayuda a conocer a su hijo o hija para planificar el uso de la aplicación ALT, de alfabetización inclusiva, de MBR Education.",
   "intro_not_diagnosis": "No es una evaluación médica ni un diagnóstico. No hay respuestas correctas o incorrectas: lo más valioso es lo que usted observa en casa.",
   "intro_confidential": "Después, nuestra pedagoga conversará con usted para completar alguna información. Los datos son confidenciales y se usarán solo con fines pedagógicos.",
@@ -24,6 +28,7 @@
   "toast_user_title": "Usuario",
   "toast_user_valid": "Usuario válido {{user}}!",
   "toast_success": "Niño registrado con éxito",
+  "toast_success_edit": "Información actualizada con éxito",
   "validation_required": "Complete: {{question}}",
   "validation_option": "Seleccione una opción: {{question}}",
   "validation_email": "Correo inválido: {{question}}",

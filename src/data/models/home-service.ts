@@ -108,6 +108,7 @@ export interface IResponsibleHomeUpcomingSession {
 export interface IGetResponsibleDatasForHomeALTClinic {
   nome: string;
   filhos: number;
+  vagas_livres: number;
   sessoes_hoje: number;
   filhos_vinculados: IResponsibleHomeChild[];
   proximas_sessoes: IResponsibleHomeUpcomingSession[];

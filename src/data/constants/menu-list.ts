@@ -116,6 +116,15 @@ export const MENU_LIST: IMENU_LIST[] = [
     subMenu: []
   },
   {
+    id: 9,
+    status: 1,
+    route: "/notifications",
+    name: "notifications",
+    icon: ImgSVG.Notification,
+    hierarchy: [UserRole.RESPONSIBLE],
+    subMenu: []
+  },
+  {
     id: 3,
     status: 1,
     route: "/support",

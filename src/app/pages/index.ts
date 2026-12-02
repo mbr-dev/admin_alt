@@ -4,6 +4,7 @@ export { TokenAccess } from "./TokenAccess";
 export { Groups } from "./Groups";
 export { Classes } from "./Classes";
 export { Profile } from "./Profile";
+export { Notifications } from "./Notifications";
 export { Support } from "./Support";
 export { Students } from "./Students";
 export { ChildRegistration } from "./ChildRegistration";

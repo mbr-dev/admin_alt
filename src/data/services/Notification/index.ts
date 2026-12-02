@@ -3,6 +3,26 @@ import { extractApiErrorMessage } from "@/data/constants";
 import { useApi, useToast } from "@/data/hooks";
 import { NotificationService } from "@/data/models";
 
+export const NOTIFICATION_COUNT_REFRESH_EVENT = "notification-count-refresh";
+
+function readCountValue(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return Math.max(0, Math.trunc(value));
+  if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) {
+    return Math.max(0, Math.trunc(Number(value)));
+  }
+  return null;
+}
+
+function normalizeNotificationCount(data: unknown): number | null {
+  const direct = readCountValue(data);
+  if (direct != null) return direct;
+  if (!data || typeof data !== "object") return null;
+
+  const record = data as NotificationService.ICountNotificationResponse;
+  if (record.success === false) return null;
+  return readCountValue(record.data) ?? readCountValue(record.count);
+}
+
 const EMPTY_META: NotificationService.INotificationListMeta = {
   totalItems: 0,
   totalPages: 0,
@@ -80,5 +100,45 @@ export function Notification() {
     [api, get_error, toast]
   );
 
-  return { createNotification, getAllUserNotifications };
+  const turnNotificationUserVisible = useCallback(async (id: number) => {
+    try {
+      const { data } = await api.patch(`notificationUser/turnNotificationUserVisible/${id}`);
+
+      if (data && typeof data === "object" && "success" in data && (data as { success?: boolean }).success === false) {
+        const msg = extractApiErrorMessage(data) ?? "Não foi possível marcar a notificação como lida.";
+        toast({ title: "Notificação", description: msg, variant: "destructive" });
+        return null;
+      }
+
+      window.dispatchEvent(new Event(NOTIFICATION_COUNT_REFRESH_EVENT));
+      return data ?? true;
+    } catch (error) {
+      const errorMessage = get_error(error);
+      console.log(errorMessage);
+      toast({ title: "Notificação", description: errorMessage, variant: "destructive" });
+      return null;
+    }
+  }, [api, get_error, toast]);
+
+  const countNotification = useCallback(async (id: number): Promise<number | null> => {
+    try {
+      const { data } = await api.get<number | NotificationService.ICountNotificationResponse>(`notification/countNotification/${id}`);
+      const count = normalizeNotificationCount(data);
+
+      if (count == null) {
+        const msg = extractApiErrorMessage(data) ?? "Não foi possível consultar as notificações.";
+        toast({ title: "Notificação", description: msg, variant: "destructive" });
+        return null;
+      }
+
+      return count;
+    } catch (error) {
+      const errorMessage = get_error(error);
+      console.log(errorMessage);
+      toast({ title: "Notificação", description: errorMessage, variant: "destructive" });
+      return null;
+    }
+  }, [api, get_error, toast]);
+
+  return { createNotification, getAllUserNotifications, turnNotificationUserVisible, countNotification };
 }

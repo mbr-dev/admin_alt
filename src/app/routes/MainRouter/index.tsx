@@ -12,6 +12,7 @@ export const MainRouter = () => {
       <Route path="/didactic" element={<Page.ChoiceDidactic />} />
       <Route path="/support" element={<Page.Support />} />
       <Route path="/profile" element={<Page.Profile />} />
+      <Route path="/notifications" element={<Page.Notifications />} />
       <Route path="/students" element={<Page.Students />} />
       <Route path="/child-registration" element={<Page.ChildRegistration />} />
       <Route path="/report-student" element={<Page.ReportStudent />} />

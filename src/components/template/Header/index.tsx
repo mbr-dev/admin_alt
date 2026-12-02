@@ -4,6 +4,7 @@ import { Language, Menu } from "./components";
 import { Breadcrumb } from "..";
 import { IoMdExit } from "react-icons/io";
 import { IoMenu, IoClose } from "react-icons/io5";
+import { FaBell } from "react-icons/fa6";
 import { useApi, useStorage } from "@/data/hooks";
 import { ConfirmActionModal } from "..";
 import { useState } from "react";
@@ -33,6 +34,18 @@ export function Header() {
 
         <S.Infos>
           <Language />
+          {hook.isResponsible ? (
+            <S.NotificationButton
+              type="button"
+              aria-label={hook.unreadCount != null && hook.unreadCount > 0 ? t("notifications_aria", { count: hook.unreadCount }) : t("notifications")}
+              onClick={() => hook.handleNavigate("/notifications")}
+            >
+              <FaBell aria-hidden />
+              {hook.unreadCount != null && hook.unreadCount > 0 ? (
+                <S.NotificationBadge>{hook.unreadCount > 99 ? "99+" : hook.unreadCount}</S.NotificationBadge>
+              ) : null}
+            </S.NotificationButton>
+          ) : null}
           <S.Avatar
             type="button"
             onClick={() => hook.handleNavigate("/profile")}

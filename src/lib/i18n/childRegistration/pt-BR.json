@@ -1,5 +1,9 @@
 {
   "page_title": "Cadastro da criança",
+  "page_title_edit": "Editar informações",
+  "no_slots_title": "Sem vagas disponíveis",
+  "no_slots_description": "Não é possível cadastrar uma nova criança. Você ainda pode editar as informações das crianças já vinculadas.",
+  "button_back": "Voltar",
   "intro_family": "Prezada família: este questionário rápido (cerca de 10 minutos) nos ajuda a conhecer seu(sua) filho(a) para planejar o uso do aplicativo ALT, de alfabetização inclusiva, da MBR Education.",
   "intro_not_diagnosis": "Não é uma avaliação médica nem um diagnóstico. Não há respostas certas ou erradas: o mais valioso é o que você observa em casa.",
   "intro_confidential": "Depois, nossa pedagoga conversará com você para completar algumas informações. Os dados são confidenciais e serão usados apenas para fins pedagógicos.",
@@ -24,6 +28,7 @@
   "toast_user_title": "Usuário",
   "toast_user_valid": "Usuário válido {{user}}!",
   "toast_success": "Criança cadastrada com sucesso",
+  "toast_success_edit": "Informações atualizadas com sucesso",
   "validation_required": "Preencha: {{question}}",
   "validation_option": "Selecione uma opção: {{question}}",
   "validation_email": "E-mail inválido: {{question}}",

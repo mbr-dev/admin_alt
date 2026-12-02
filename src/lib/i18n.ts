@@ -31,6 +31,7 @@ i18n
         classes: lg.classes_ptBR,
         altLogs: lg.altLogs_ptBR,
         childRegistration: lg.childRegistration_ptBR,
+        notifications: lg.notifications_ptBR,
       },
       en: {
         common: lg.common_en,
@@ -50,6 +51,7 @@ i18n
         classes: lg.classes_en,
         altLogs: lg.altLogs_en,
         childRegistration: lg.childRegistration_en,
+        notifications: lg.notifications_en,
       },
       es: {
         common: lg.common_es,
@@ -69,6 +71,7 @@ i18n
         classes: lg.classes_es,
         altLogs: lg.altLogs_es,
         childRegistration: lg.childRegistration_es,
+        notifications: lg.notifications_es,
       },
     },
     supportedLngs: [...SUPPORTED_LANGUAGES],
@@ -91,6 +94,7 @@ i18n
       "classes",
       "altLogs",
       "childRegistration",
+      "notifications",
     ],
     defaultNS: "common",
     interpolation: { escapeValue: false },

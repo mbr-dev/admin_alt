@@ -1,0 +1,9 @@
+{
+  "title": "Notificações",
+  "loading": "Carregando notificações",
+  "empty": "Nenhuma notificação.",
+  "load_error": "Não foi possível carregar as notificações.",
+  "unread_badge": "Nova",
+  "open": "Ler notificação: {{title}}",
+  "close": "Fechar"
+}

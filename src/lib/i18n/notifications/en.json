@@ -1,0 +1,9 @@
+{
+  "title": "Notifications",
+  "loading": "Loading notifications",
+  "empty": "No notifications.",
+  "load_error": "Could not load the notifications.",
+  "unread_badge": "New",
+  "open": "Read notification: {{title}}",
+  "close": "Close"
+}

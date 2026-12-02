@@ -67,6 +67,54 @@ md:gap-8
 landscape:lg:gap-8
 `;
 
+export const NotificationButton = tw.button`
+relative
+flex
+h-11
+w-11
+items-center
+justify-center
+border-0
+bg-transparent
+text-white
+cursor-pointer
+
+[&>svg]:text-[28px]
+
+focus-visible:outline-none
+focus-visible:ring-2
+focus-visible:ring-white
+focus-visible:rounded-full
+
+md:h-16
+md:w-16
+md:[&>svg]:text-[36px]
+`;
+
+export const NotificationBadge = tw.span`
+absolute
+right-0
+top-0
+flex
+min-h-5
+min-w-5
+items-center
+justify-center
+rounded-full
+bg-white
+px-1
+text-[10px]
+font-bold
+leading-none
+text-mbr-red-10
+
+md:right-1
+md:top-1
+md:min-h-6
+md:min-w-6
+md:text-xs
+`;
+
 export const Avatar = tw.button`
 w-[44px]
 h-[44px]

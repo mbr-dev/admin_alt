@@ -171,25 +171,37 @@ export function Container() {
                             {t("edit_info")}
                           </S.CardActionButton>
                           {isSecretary ? (
-                            <S.CardActionButton
-                              type="button"
-                              aria-label={t(student.status === 0 ? "enable_access_button_aria" : "block_access_button_aria", { name: student.nome })}
-                              onClick={() => setStudentToBlock(student)}
-                            >
-                              {student.status === 0 ? <FaUnlock aria-hidden /> : <FaBan aria-hidden />}
-                              {t(student.status === 0 ? "enable_access_button" : "block_access_button")}
-                            </S.CardActionButton>
+                            <S.ActionTooltipWrap>
+                              <S.CardActionButton
+                                type="button"
+                                aria-label={t(student.status === 0 ? "enable_access_button_aria" : "block_access_button_aria", { name: student.nome })}
+                                aria-describedby={`access-hint-${student.id}`}
+                                onClick={() => setStudentToBlock(student)}
+                              >
+                                {student.status === 0 ? <FaUnlock aria-hidden /> : <FaBan aria-hidden />}
+                                {t(student.status === 0 ? "enable_access_button" : "block_access_button")}
+                              </S.CardActionButton>
+                              <S.ActionTooltip id={`access-hint-${student.id}`}>
+                                {t(student.status === 0 ? "enable_access_button_hint" : "block_access_button_hint")}
+                              </S.ActionTooltip>
+                            </S.ActionTooltipWrap>
                           ) : null}
                           {canResendResponsibleEmail ? (
-                            <S.CardActionButton
-                              type="button"
-                              disabled={resendingUserId === student.id_usuario}
-                              aria-label={t("resend_email_button_aria", { name: student.nome })}
-                              onClick={() => handleResendEmail(student)}
-                            >
-                              <FaEnvelope aria-hidden />
-                              {resendingUserId === student.id_usuario ? t("resend_email_sending") : t("resend_email_button")}
-                            </S.CardActionButton>
+                            <S.ActionTooltipWrap>
+                              <S.CardActionButton
+                                type="button"
+                                disabled={resendingUserId === student.id_usuario}
+                                aria-label={t("resend_email_button_aria", { name: student.nome })}
+                                aria-describedby={`resend-email-hint-${student.id}`}
+                                onClick={() => handleResendEmail(student)}
+                              >
+                                <FaEnvelope aria-hidden />
+                                {resendingUserId === student.id_usuario ? t("resend_email_sending") : t("resend_email_button")}
+                              </S.CardActionButton>
+                              <S.ActionTooltip id={`resend-email-hint-${student.id}`}>
+                                {t("resend_email_button_hint")}
+                              </S.ActionTooltip>
+                            </S.ActionTooltipWrap>
                           ) : null}
                           <S.ActionTooltipWrap>
                             <S.CardActionButton
@@ -205,16 +217,22 @@ export function Container() {
                               {t("create_notification_hint")}
                             </S.ActionTooltip>
                           </S.ActionTooltipWrap>
-                          <S.CardActionButton
-                            type="button"
-                            aria-label={t("view_report_aria", { name: student.nome })}
-                            onClick={() =>
-                              navigate(`/report-student?id=${encodeURIComponent(encryptJS(String(student.id_usuario)))}`)
-                            }
-                          >
-                            <FaChartSimple aria-hidden />
-                            {t("view_report")}
-                          </S.CardActionButton>
+                          <S.ActionTooltipWrap>
+                            <S.CardActionButton
+                              type="button"
+                              aria-label={t("view_report_aria", { name: student.nome })}
+                              aria-describedby={`view-report-hint-${student.id}`}
+                              onClick={() =>
+                                navigate(`/report-student?id=${encodeURIComponent(encryptJS(String(student.id_usuario)))}`)
+                              }
+                            >
+                              <FaChartSimple aria-hidden />
+                              {t("view_report")}
+                            </S.CardActionButton>
+                            <S.ActionTooltip id={`view-report-hint-${student.id}`}>
+                              {t("view_report_hint")}
+                            </S.ActionTooltip>
+                          </S.ActionTooltipWrap>
                         </S.CardActions>
                       </S.StudentCard>
                     );

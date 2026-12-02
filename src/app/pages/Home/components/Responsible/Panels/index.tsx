@@ -1,8 +1,11 @@
 import * as S from "./styles";
+import { NoticeModal } from "../NoticeModal";
 import { useHome } from "../../../hook";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaBell, FaCalendarAlt } from "react-icons/fa";
 import { HomeService } from "@/data/models";
+import { Notification } from "@/data/services";
 import { formatResponsibleDate } from "../format";
 
 const STATUS_I18N_KEYS: Record<string, "status_open" | "status_in_progress" | "status_finished" | "status_cancelled"> = {
@@ -59,6 +62,28 @@ function SessionsCard({ sessions }: { sessions: HomeService.IResponsibleHomeUpco
 
 function NoticesCard({ notices }: { notices: HomeService.IResponsibleHomeNotification[] }) {
   const { t, i18n } = useTranslation("home");
+  const { turnNotificationUserVisible } = Notification();
+  const [selectedNotice, setSelectedNotice] = useState<HomeService.IResponsibleHomeNotification | null>(null);
+  const [readIds, setReadIds] = useState<number[]>([]);
+
+  const isUnread = (notice: HomeService.IResponsibleHomeNotification) =>
+    notice.status_visualizacao === 0 && !readIds.includes(notice.id_notificacao_user);
+
+  const handleOpenNotice = (notice: HomeService.IResponsibleHomeNotification) => {
+    const unread = isUnread(notice);
+    setSelectedNotice(unread ? { ...notice, status_visualizacao: 1 } : notice);
+    if (!unread) return;
+
+    setReadIds((current) => [...current, notice.id_notificacao_user]);
+    void turnNotificationUserVisible(notice.id_notificacao_user).then((response) => {
+      if (response) return;
+
+      setReadIds((current) => current.filter((id) => id !== notice.id_notificacao_user));
+      setSelectedNotice((current) =>
+        current?.id_notificacao_user === notice.id_notificacao_user ? { ...current, status_visualizacao: 0 } : current
+      );
+    });
+  };
 
   return (
     <S.Card>
@@ -74,10 +99,15 @@ function NoticesCard({ notices }: { notices: HomeService.IResponsibleHomeNotific
       ) : (
         <S.List>
           {notices.map((notice) => (
-            <S.NoticeRow key={notice.id_notificacao_user}>
+            <S.NoticeRow
+              key={notice.id_notificacao_user}
+              type="button"
+              aria-label={t("responsible_notice_open", { title: notice.titulo })}
+              onClick={() => handleOpenNotice(notice)}
+            >
               <S.NoticeTop>
                 <S.NoticeTitle>{notice.titulo}</S.NoticeTitle>
-                {notice.status_visualizacao === 0 ? <S.NoticeBadge>{t("responsible_notice_new")}</S.NoticeBadge> : null}
+                {isUnread(notice) ? <S.NoticeBadge>{t("responsible_notice_new")}</S.NoticeBadge> : null}
               </S.NoticeTop>
               <S.NoticeMessage>{notice.mensagem}</S.NoticeMessage>
               <S.NoticeDate dateTime={notice.data_cadastro}>
@@ -87,6 +117,8 @@ function NoticesCard({ notices }: { notices: HomeService.IResponsibleHomeNotific
           ))}
         </S.List>
       )}
+
+      {selectedNotice ? <NoticeModal notice={selectedNotice} onClose={() => setSelectedNotice(null)} /> : null}
     </S.Card>
   );
 }

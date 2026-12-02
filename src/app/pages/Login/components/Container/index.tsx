@@ -1,5 +1,6 @@
 import * as S from "./styles";
 import { FirstAccessModal } from "../FirstAccessModal";
+import { RecoverPasswordModal } from "../RecoverPasswordModal";
 import { useLogin } from "../../hook";
 import { FormEvent, useEffect, useState } from "react";
 import { ImgSVG, ImgPng } from "@/components/images";
@@ -19,6 +20,7 @@ export function Container() {
   const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showFirstAccess, setShowFirstAccess] = useState<boolean>(false);
+  const [showRecover, setShowRecover] = useState<boolean>(false);
 
   useEffect(() => {
     const isLoggedIn = Boolean(getData("token"));
@@ -52,6 +54,7 @@ export function Container() {
           onConfirm={handleFirstAccess}
         />
       ) : null}
+      {showRecover ? <RecoverPasswordModal onClose={() => setShowRecover(false)} /> : null}
       <S.Wave>
         <img src={ImgSVG.Login3} alt="" />
       </S.Wave>
@@ -109,7 +112,11 @@ export function Container() {
             >
               {t("first_access")}
             </S.TextButton>
-            <S.TextButton type="button" disabled={loginContext.load}>
+            <S.TextButton
+              type="button"
+              onClick={() => setShowRecover(true)}
+              disabled={loginContext.load}
+            >
               {t("forgot_password")}
             </S.TextButton>
           </S.ExtraActions>

@@ -1,9 +1,50 @@
 import { useCallback } from "react";
-import { useApi } from "@/data/hooks";
-import { AchievementService, AvatarService } from "@/data/models";
+import { extractApiErrorMessage } from "@/data/constants";
+import { useApi, useToast } from "@/data/hooks";
+import { AchievementService, AvatarService, ProfileService } from "@/data/models";
+
+function readText(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+function readResponsibleProfile(data: unknown): ProfileService.IResponsibleProfile | null {
+  if (!data || typeof data !== "object") return null;
+  const record = data as { data?: unknown };
+  const profile = record.data && typeof record.data === "object" ? record.data : data;
+  if (!profile || typeof profile !== "object" || !("nome" in profile)) return null;
+
+  const source = profile as Partial<ProfileService.IResponsibleProfile>;
+  const address: Partial<ProfileService.IResponsibleAddress> = source.endereco ?? {};
+  const contact: Partial<ProfileService.IResponsibleContact> = source.contato ?? {};
+
+  return {
+    id: Number(source.id) || 0,
+    id_usuario: Number(source.id_usuario) || 0,
+    usuario: readText(source.usuario),
+    nome: readText(source.nome),
+    email: readText(source.email),
+    data_nascimento: readText(source.data_nascimento),
+    cpf_cnpj: readText(source.cpf_cnpj),
+    endereco: {
+      logradouro: readText(address.logradouro),
+      numero: readText(address.numero),
+      complemento: readText(address.complemento),
+      cep: readText(address.cep),
+      bairro: readText(address.bairro),
+      regiao: readText(address.regiao),
+      tipo: readText(address.tipo) || "residencial",
+    },
+    contato: {
+      nome_responsavel: readText(contact.nome_responsavel),
+      contato: readText(contact.contato),
+      tipo: readText(contact.tipo) || "residencial",
+    },
+  };
+}
 
 export function Profile() {
   const { api, get_error } = useApi();
+  const { toast } = useToast();
 
   const getTeacherProfile = useCallback(async () => {
     try {
@@ -79,5 +120,46 @@ export function Profile() {
     [api, get_error]
   );
 
-  return { getTeacherProfile, getStudentByStudentId, getAllAchievementsForHomeByUserId, getCoordinatorProfile, updateAvatar, getAllAvatars };
+  const getResponsibleProfile = useCallback(async (): Promise<ProfileService.IResponsibleProfile | null> => {
+    try {
+      const { data } = await api.get("responsible/getResponsibleProfile");
+      return readResponsibleProfile(data);
+    } catch (error) {
+      console.log(get_error(error));
+      return null;
+    }
+  }, [api, get_error]);
+
+  const updateResponsibleProfile = useCallback(
+    async (dataToSend: ProfileService.IResponsibleUpdatePayload) => {
+      try {
+        const { data } = await api.patch("responsible/updateResponsibleProfile", { data: dataToSend });
+
+        if (data && typeof data === "object" && "success" in data && (data as { success?: boolean }).success === false) {
+          const msg = extractApiErrorMessage(data) ?? "Não foi possível atualizar os dados.";
+          toast({ title: "Perfil", description: msg, variant: "destructive" });
+          return null;
+        }
+
+        return data ?? true;
+      } catch (error) {
+        const errorMessage = get_error(error);
+        console.log(errorMessage);
+        toast({ title: "Perfil", description: errorMessage, variant: "destructive" });
+        return null;
+      }
+    },
+    [api, get_error, toast]
+  );
+
+  return {
+    getTeacherProfile,
+    getStudentByStudentId,
+    getAllAchievementsForHomeByUserId,
+    getCoordinatorProfile,
+    updateAvatar,
+    getAllAvatars,
+    getResponsibleProfile,
+    updateResponsibleProfile,
+  };
 }

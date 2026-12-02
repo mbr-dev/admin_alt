@@ -8,7 +8,7 @@ export interface IProfileContextProvider {
 
 export interface IProfileContext {
   achievements: AchievementService.IAchievementsUserService | null;
-  userData: ProfileService.IProfileService | SmeService.ISecretaryProfile | null;
+  userData: ProfileService.IProfileService | ProfileService.IResponsibleProfile | SmeService.ISecretaryProfile | null;
   showAvatars: boolean;
   tempAvatar: number;
   dropDown: number | null;

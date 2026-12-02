@@ -32,11 +32,27 @@
   "secretary_invalid_email": "Ingrese un correo electronico valido.",
   "show_password": "Mostrar contrasena",
   "hide_password": "Ocultar contrasena",
+  "responsible_edit_title": "Editar información",
+  "responsible_user": "Usuario",
+  "responsible_password": "Contraseña",
+  "responsible_name": "Nombre",
+  "responsible_birth": "Fecha de nacimiento",
+  "responsible_contact": "Contacto",
+  "responsible_required_user": "Ingrese el usuario.",
+  "responsible_required_name": "Ingrese el nombre.",
+  "responsible_required_email": "Ingrese el correo electronico.",
+  "responsible_invalid_email": "Ingrese un correo electronico valido.",
+  "responsible_user_taken": "Este usuario ya está en uso.",
+  "responsible_password_min": "La contraseña debe tener al menos 6 caracteres.",
+  "responsible_update_success": "Datos actualizados con éxito.",
   "permissions": {
     "title": "Permisos de acceso",
     "manageUnits": "Gestionar grupos",
     "manageProfessionals": "Gestionar profesionales",
     "viewReports": "Visualizar informes",
-    "fullNetworkAccess": "Acceso total a la unidad"
+    "fullNetworkAccess": "Acceso total a la unidad",
+    "receiveNotifications": "Recibir notificaciones de los profesionales",
+    "followChildren": "Acompañar a los niños vinculados",
+    "manageChildren": "Registrar y editar niños"
   }
 }

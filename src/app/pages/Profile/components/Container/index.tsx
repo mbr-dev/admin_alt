@@ -1,9 +1,11 @@
 import * as S from "./styles";
 import { useStorage } from "@/data/hooks";
-import { Animations, Avatar, InfosCoordinator, InfosSecretary, InfosStudent, InfosTeacher, ModalEditAvatar } from "../";
+import { UserRole } from "@/data/constants/user-roles";
+import { Animations, Avatar, InfosCoordinator, InfosResponsible, InfosSecretary, InfosStudent, InfosTeacher, ModalEditAvatar } from "../";
 
 export const Container = () => {
   const { getData } = useStorage();
+  const hierarchy = Number(getData("hierarquia"));
 
   const infoByHierarchy = [
     null,
@@ -12,7 +14,9 @@ export const Container = () => {
     <InfosTeacher />,
     <InfosStudent />,
     <InfosSecretary />,
-  ]
+  ];
+  const profileInfo = hierarchy === UserRole.RESPONSIBLE ? <InfosResponsible /> : infoByHierarchy[hierarchy];
+
   return (
     <S.Container>
       <Animations />
@@ -20,7 +24,7 @@ export const Container = () => {
 
       <S.Main>
         <Avatar />
-        {infoByHierarchy[Number(getData("hierarquia"))]}
+        {profileInfo}
       </S.Main>
     </S.Container>
   )

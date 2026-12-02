@@ -32,11 +32,27 @@
   "secretary_invalid_email": "Enter a valid email.",
   "show_password": "Show password",
   "hide_password": "Hide password",
+  "responsible_edit_title": "Edit information",
+  "responsible_user": "Username",
+  "responsible_password": "Password",
+  "responsible_name": "Name",
+  "responsible_birth": "Date of birth",
+  "responsible_contact": "Contact",
+  "responsible_required_user": "Enter the username.",
+  "responsible_required_name": "Enter the name.",
+  "responsible_required_email": "Enter the email.",
+  "responsible_invalid_email": "Enter a valid email.",
+  "responsible_user_taken": "This username is already in use.",
+  "responsible_password_min": "The password must have at least 6 characters.",
+  "responsible_update_success": "Data updated successfully.",
   "permissions": {
     "title": "Access permissions",
     "manageUnits": "Manage classes",
     "manageProfessionals": "Manage professionals",
     "viewReports": "View reports",
-    "fullNetworkAccess": "Full unit access"
+    "fullNetworkAccess": "Full unit access",
+    "receiveNotifications": "Receive notifications from professionals",
+    "followChildren": "Follow linked children",
+    "manageChildren": "Register and edit children"
   }
 }

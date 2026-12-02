@@ -12,10 +12,10 @@ export function ProfileContextProvider({ children }: IHC.IProfileContextProvider
   const mainContext = useMain();
   const { setData, getData } = useStorage();
   const { t } = useTranslation("profile");
-  const { getStudentByStudentId, getTeacherProfile, getCoordinatorProfile, getAllAchievementsForHomeByUserId, getAllAvatars, updateAvatar } = Profile();
+  const { getStudentByStudentId, getTeacherProfile, getCoordinatorProfile, getResponsibleProfile, getAllAchievementsForHomeByUserId, getAllAvatars, updateAvatar } = Profile();
   const { getSecretaryProfile } = SME();
 
-  const [userData, setUserData] = useState<null | ProfileService.IProfileService | SmeService.ISecretaryProfile>(null);
+  const [userData, setUserData] = useState<null | ProfileService.IProfileService | ProfileService.IResponsibleProfile | SmeService.ISecretaryProfile>(null);
   const [allAvatars, setAllAvatars] = useState<AvatarService.IAvatarService[]>([]);
   const [showAvatars, setShowAvatars] = useState<boolean>(false);
   const [tempAvatar, setTempAvatar] = useState<number>(0);
@@ -34,11 +34,38 @@ export function ProfileContextProvider({ children }: IHC.IProfileContextProvider
     try {
       mainContext.setLoad(true);
 
-      const response = 
-        Number(getData("hierarquia")) === UserRole.STUDENT ? await getStudentByStudentId(Number(getData("id_hierarquia"))) :
-        Number(getData("hierarquia")) === UserRole.TEACHER ? await getTeacherProfile() :
-        Number(getData("hierarquia")) === UserRole.SECRETARY ? await getSecretaryProfile() :
-        await getCoordinatorProfile();
+      const hierarchy = Number(getData("hierarquia"));
+      const response = hierarchy === UserRole.STUDENT
+        ? await getStudentByStudentId(Number(getData("id_hierarquia")))
+        : hierarchy === UserRole.TEACHER
+          ? await getTeacherProfile()
+          : hierarchy === UserRole.SECRETARY
+            ? await getSecretaryProfile()
+            : hierarchy === UserRole.RESPONSIBLE
+              ? (await getResponsibleProfile()) ?? {
+                id: Number(getData("id")) || 0,
+                id_usuario: Number(getData("id")) || 0,
+                usuario: String(getData("usuario") ?? ""),
+                nome: String(getData("nome") ?? ""),
+                email: String(getData("email") ?? ""),
+                data_nascimento: "",
+                cpf_cnpj: "",
+                endereco: {
+                  logradouro: "",
+                  numero: "",
+                  complemento: "",
+                  cep: "",
+                  bairro: "",
+                  regiao: "",
+                  tipo: "residencial",
+                },
+                contato: {
+                  nome_responsavel: "",
+                  contato: "",
+                  tipo: "residencial",
+                },
+              }
+              : await getCoordinatorProfile();
 
       const responseAvatar = await getAllAvatars();
       //Busca as conquista do professor e do aluno
@@ -50,7 +77,7 @@ export function ProfileContextProvider({ children }: IHC.IProfileContextProvider
           setAchievements(responseAchievement);
         }
         setAllAvatars(responseAvatar);
-        setTempAvatar(response.id_avatar);
+        setTempAvatar("id_avatar" in response ? response.id_avatar : 0);
       }
 
       mainContext.setLoad(false);

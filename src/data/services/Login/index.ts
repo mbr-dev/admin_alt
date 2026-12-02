@@ -7,6 +7,10 @@ type IAuthPayload = { usuario: string; senha: string };
 
 type ILoginResponsiblePayload = { codigo: string };
 
+type IRecoverPasswordPayload = { email: string };
+
+type IConfirmPasswordPayload = { email: string; codigo: string; senha: string };
+
 function withDecodedToken(data: { access_token?: string } | null | undefined) {
   if (!data?.access_token) return {};
 
@@ -38,6 +42,28 @@ export function Login() {
     }
   }, [api, get_error, toast]);
 
+  const recoverPassword = useCallback(async (dataToSend: IRecoverPasswordPayload) => {
+    try {
+      const { data } = await api.post("authWebALT/recoverPassword", { data: dataToSend });
+      return data ?? true;
+    } catch (error) {
+      console.log(get_error(error));
+      toast({ title: "Login", description: get_error(error), variant: "destructive" });
+      return null;
+    }
+  }, [api, get_error, toast]);
+
+  const confirmPassword = useCallback(async (dataToSend: IConfirmPasswordPayload) => {
+    try {
+      const { data } = await api.post("authWebALT/confirmPassword", { data: dataToSend });
+      return data ?? true;
+    } catch (error) {
+      console.log(get_error(error));
+      toast({ title: "Login", description: get_error(error), variant: "destructive" });
+      return null;
+    }
+  }, [api, get_error, toast]);
+
   const getUserUnitAndIdByIdUser = useCallback(
     async (id: number): Promise<StudentService.IUserUnitAndId> => {
       try {
@@ -66,5 +92,5 @@ export function Login() {
     [api, get_error]
   );
 
-  return { Auth, loginResponsible, getUserUnitAndIdByIdUser, getAllUnitByNetworkId };
+  return { Auth, loginResponsible, recoverPassword, confirmPassword, getUserUnitAndIdByIdUser, getAllUnitByNetworkId };
 }

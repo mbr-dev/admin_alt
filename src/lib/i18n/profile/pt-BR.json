@@ -32,11 +32,27 @@
   "secretary_invalid_email": "Informe um e-mail válido.",
   "show_password": "Mostrar senha",
   "hide_password": "Ocultar senha",
+  "responsible_edit_title": "Editar informações",
+  "responsible_user": "Usuário",
+  "responsible_password": "Senha",
+  "responsible_name": "Nome",
+  "responsible_birth": "Data de nascimento",
+  "responsible_contact": "Contato",
+  "responsible_required_user": "Informe o usuário.",
+  "responsible_required_name": "Informe o nome.",
+  "responsible_required_email": "Informe o e-mail.",
+  "responsible_invalid_email": "Informe um e-mail válido.",
+  "responsible_user_taken": "Este usuário já está em uso.",
+  "responsible_password_min": "A senha precisa ter pelo menos 6 caracteres.",
+  "responsible_update_success": "Dados atualizados com sucesso.",
   "permissions": {
     "title": "Permissões de acesso",
     "manageUnits": "Gerenciar turmas",
     "manageProfessionals": "Gerenciar profissionais",
     "viewReports": "Visualizar relatórios",
-    "fullNetworkAccess": "Acesso total à unidade"
+    "fullNetworkAccess": "Acesso total à unidade",
+    "receiveNotifications": "Receber notificações dos profissionais",
+    "followChildren": "Acompanhar crianças vinculadas",
+    "manageChildren": "Cadastrar e editar crianças"
   }
 }

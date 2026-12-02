@@ -30,8 +30,12 @@ export function LoginContextProvider({ children }: ILC.ILoginContextProvider) {
     }
   };
 
-  const establishSession = async (response: any) => {
+  const establishSession = async (response: any, options?: { requirePasswordReset?: boolean }) => {
     saveDataInStorage({ keys: Object.keys(response), values: Object.values(response) });
+
+    if (options?.requirePasswordReset && Number(response.hierarquia) === UserRole.RESPONSIBLE) {
+      setData("must_reset_password", 1);
+    }
 
     if (response.hierarquia === UserRole.SECRETARY) {
       const responseUnit = await getAllUnitByNetworkId(response.id_rede);
@@ -73,7 +77,7 @@ export function LoginContextProvider({ children }: ILC.ILoginContextProvider) {
       const response = await loginResponsible({ codigo });
       if (!response?.access_token) return false;
 
-      await establishSession(response);
+      await establishSession(response, { requirePasswordReset: true });
       return true;
     } catch {
       return false;

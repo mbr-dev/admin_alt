@@ -66,7 +66,9 @@ export const Avatar = () => {
       </S.Avatar>
 
       <S.Main>
-        {hierarchy === UserRole.SECRETARY ?
+        {hierarchy === UserRole.RESPONSIBLE ?
+          <h3 title={profileContext.userData?.nome}>{profileContext.userData?.nome}</h3>
+          : hierarchy === UserRole.SECRETARY ?
           <SecretarySummary data={secretaryData} />
           :
           <>

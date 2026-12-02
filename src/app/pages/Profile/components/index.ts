@@ -6,3 +6,4 @@ export { InfosStudent } from "./InfosStudent";
 export { ModalEditAvatar } from "./ModalEditAvatar";
 export { InfosCoordinator } from "./InfosCoordinator";
 export { InfosSecretary } from "./InfosSecretary";
+export { InfosResponsible } from "./InfosResponsible";

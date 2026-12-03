@@ -149,6 +149,7 @@ export function Container() {
                 <S.CardsGrid>
                   {studentsContext.students.map((student) => {
                     const age = getStudentAgeYears(student.data_nascimento ?? student.nascimento);
+                    const responsibleName = student.nome_responsavel?.trim();
                     return (
                       <S.StudentCard key={student.id}>
                         <S.StatusBadge tabIndex={0} aria-label={student.status === 1 ? t("status_active") : t("status_inactive")}>
@@ -157,6 +158,11 @@ export function Container() {
                         </S.StatusBadge>
                         <S.InitialsCircle aria-hidden>{getStudentInitials(student.nome)}</S.InitialsCircle>
                         <S.CardName>{student.nome}</S.CardName>
+                        {responsibleName ? (
+                          <S.CardResponsible title={responsibleName}>
+                            {t("responsible", { name: responsibleName })}
+                          </S.CardResponsible>
+                        ) : null}
                         <S.CardAge>
                           {age !== null ? `${age} ${t("years")}` : t("age_not_informed")}
                         </S.CardAge>

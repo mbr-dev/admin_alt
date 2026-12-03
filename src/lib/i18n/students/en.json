@@ -2,6 +2,7 @@
   "search_placeholder": "Search by name",
   "search_aria": "Search student by name",
   "years": "years",
+  "responsible": "Guardian: {{name}}",
   "age_not_informed": "Age not informed",
   "status_active": "Active",
   "status_inactive": "Inactive",

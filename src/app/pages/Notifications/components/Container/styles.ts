@@ -28,7 +28,7 @@ flex-col
 gap-3
 `;
 
-export const Card = tw.button`
+export const Card = tw.div`
 w-full
 flex
 flex-col

@@ -73,6 +73,7 @@ export interface IStudent {
   codigo_ids: number[];
   codigo_emoji: string[];
   id_usuario_responsavel?: number;
+  nome_responsavel?: string;
 }
 
 export type AccessBlockTarget = "none" | "app" | "platform" | "both";

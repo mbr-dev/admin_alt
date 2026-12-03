@@ -98,6 +98,17 @@ text-[#3A393A]/80
 md:text-base
 `;
 
+export const Link = tw.a`
+break-all
+text-[#3470B7]
+underline
+
+hover:opacity-80
+focus-visible:outline-none
+focus-visible:ring-2
+focus-visible:ring-[#3470B7]
+`;
+
 export const CloseIconButton = tw.button`
 absolute
 right-3

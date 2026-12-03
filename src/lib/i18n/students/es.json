@@ -2,6 +2,7 @@
   "search_placeholder": "Buscar por nombre",
   "search_aria": "Buscar alumno por nombre",
   "years": "años",
+  "responsible": "Responsable: {{name}}",
   "age_not_informed": "Edad no informada",
   "status_active": "Activado",
   "status_inactive": "Desactivado",

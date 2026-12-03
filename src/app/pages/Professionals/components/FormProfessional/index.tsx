@@ -32,6 +32,8 @@ export function FormProfessional({ professionalToEdit, onClose, onSuccess, isLoa
     props.handleToggleProfession(professionId);
   };
 
+  const clinicProfessions = Array.isArray(props.clinicProfessions) ? props.clinicProfessions : [];
+
   if (isLoading || props.isLoading) {
     return (
       <S.Container>
@@ -136,12 +138,12 @@ export function FormProfessional({ professionalToEdit, onClose, onSuccess, isLoa
                 <S.Label htmlFor="professional-speciality">
                   {props.t("field_speciality")}
                   <S.ProfessionContainer id="professional-speciality">
-                    {props.clinicProfessions.length === 0 && (
+                    {clinicProfessions.length === 0 && (
                       <S.ProfessionEmpty>{props.t("empty_professionals")}</S.ProfessionEmpty>
                     )}
 
                     <S.ProfessionList>
-                      {props.clinicProfessions.map((profession) => (
+                      {clinicProfessions.map((profession) => (
                         <S.ProfessionItem key={profession.id}>
                           <S.ProfessionCheckLabel>
                             <input

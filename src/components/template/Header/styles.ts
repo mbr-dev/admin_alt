@@ -6,7 +6,9 @@ py-3
 flex
 items-center
 justify-center
-relative
+sticky
+top-0
+z-[1100]
 bg-mbr-red-10
 shadow-lg
 

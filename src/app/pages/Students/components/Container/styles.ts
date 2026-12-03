@@ -224,6 +224,14 @@ text-sm
 text-mbr-gray-50
 `;
 
+export const CardResponsible = tw.p`
+max-w-full
+text-sm
+font-medium
+text-mbr-gray-80
+line-clamp-2
+`;
+
 export const CardSessions = tw.p`
 text-sm
 font-medium

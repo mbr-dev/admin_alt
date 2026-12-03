@@ -1,4 +1,5 @@
 import * as S from "./styles";
+import { LinkedMessage } from "../LinkedMessage";
 import { formatNotificationDate } from "../format";
 import { NotificationService } from "@/data/models";
 import { MouseEvent, useEffect, useRef } from "react";
@@ -53,7 +54,9 @@ export function DetailModal({ notice, onClose }: IDetailModalProps) {
             <S.Date dateTime={notice.data_cadastro}>{formatNotificationDate(notice.data_cadastro, i18n.language)}</S.Date>
           </S.HeaderText>
         </S.Header>
-        <S.Message id="notification-detail-message">{notice.mensagem}</S.Message>
+        <S.Message id="notification-detail-message">
+          <LinkedMessage message={notice.mensagem} />
+        </S.Message>
         <S.Footer>
           <S.CloseButton type="button" onClick={onClose}>
             {t("close")}

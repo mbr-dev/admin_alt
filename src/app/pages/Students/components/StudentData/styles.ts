@@ -2,7 +2,8 @@ import tw from "tailwind-styled-components";
 
 export const Container = tw.div`
 w-[9.375rem]
-h-[9.375rem]
+min-h-[9.375rem]
+h-auto
 py-1
 px-2
 flex
@@ -17,15 +18,18 @@ relative
 z-40
 
 md:w-[12.5rem]
-md:h-[12.5rem]
+md:min-h-[12.5rem]
+md:h-auto
 md:rounded-xl
 
 landscape:md2:w-[12.5rem]
-landscape:md2:h-[12.5rem]
+landscape:md2:min-h-[12.5rem]
+landscape:md2:h-auto
 landscape:md2:rounded-xl
 
 landscape:lg:w-[12.5rem]
-landscape:lg:h-[12.5rem]
+landscape:lg:min-h-[12.5rem]
+landscape:lg:h-auto
 landscape:lg:rounded-xl
 
 [&:hover>button]:flex
@@ -90,6 +94,10 @@ text-base
 font-normal
 text-mbr-blue-150
 text-center
+max-w-[90%]
+text-ellipsis
+overflow-hidden
+whitespace-nowrap
 line-clamp-1
 
 md:text-xl

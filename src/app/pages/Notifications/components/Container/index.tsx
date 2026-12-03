@@ -1,12 +1,13 @@
 import * as S from "./styles";
 import { DetailModal } from "../DetailModal";
+import { LinkedMessage } from "../LinkedMessage";
 import { formatNotificationDate } from "../format";
 import { Pagination } from "@/components/template";
 import { UserRole } from "@/data/constants/user-roles";
 import { useStorage } from "@/data/hooks";
 import { NotificationService } from "@/data/models";
 import { Notification } from "@/data/services";
-import { useEffect, useState } from "react";
+import { KeyboardEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router";
 
@@ -126,15 +127,24 @@ export function Container() {
           {items.map((item) => (
             <S.Card
               key={item.notice.id_notificacao_user}
-              type="button"
+              role="button"
+              tabIndex={0}
               aria-label={t("open", { title: item.notice.titulo })}
               onClick={() => handleOpen(item)}
+              onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                handleOpen(item);
+              }}
             >
               <S.CardTop>
                 <S.CardTitle>{item.notice.titulo}</S.CardTitle>
                 {item.unread ? <S.Badge>{t("unread_badge")}</S.Badge> : null}
               </S.CardTop>
-              <S.Message>{item.notice.mensagem}</S.Message>
+              <S.Message>
+                <LinkedMessage message={item.notice.mensagem} />
+              </S.Message>
               <S.Date dateTime={item.notice.data_cadastro}>
                 {formatNotificationDate(item.notice.data_cadastro, i18n.language)}
               </S.Date>

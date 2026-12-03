@@ -83,7 +83,7 @@ export function useFormProfessional({ professionalToEdit, onClose, onSuccess }: 
           getAllClinicProfessionRef.current(),
         ]);
         setUnits(unitsResponse?.unit ?? []);
-        setClinicProfessions(clinicProfessionsResponse ?? []);
+        setClinicProfessions(Array.isArray(clinicProfessionsResponse) ? clinicProfessionsResponse : []);
       } finally {
         setIsLoading(false);
       }

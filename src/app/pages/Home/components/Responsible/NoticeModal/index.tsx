@@ -10,6 +10,48 @@ interface INoticeModalProps {
   onClose: () => void;
 }
 
+const HTTPS_LINK = /https:\/\/[^\s]+/g;
+
+function splitHttpsLinks(message: string) {
+  const parts: Array<{ type: "text" | "link"; value: string }> = [];
+  let lastIndex = 0;
+
+  for (const match of message.matchAll(HTTPS_LINK)) {
+    const index = match.index ?? 0;
+    const raw = match[0];
+    const href = raw.replace(/[.,;:!?)]+$/, "");
+
+    if (index > lastIndex) {
+      parts.push({ type: "text", value: message.slice(lastIndex, index) });
+    }
+
+    parts.push({ type: "link", value: href });
+
+    const trailing = raw.slice(href.length);
+    if (trailing) parts.push({ type: "text", value: trailing });
+
+    lastIndex = index + raw.length;
+  }
+
+  if (lastIndex < message.length) {
+    parts.push({ type: "text", value: message.slice(lastIndex) });
+  }
+
+  return parts;
+}
+
+function NoticeMessage({ message }: { message: string }) {
+  return splitHttpsLinks(message).map((part, index) => {
+    if (part.type === "text") return <span key={`${part.type}-${index}`}>{part.value}</span>;
+
+    return (
+      <S.Link key={`${part.type}-${index}`} href={part.value} target="_blank" rel="noopener noreferrer">
+        {part.value}
+      </S.Link>
+    );
+  });
+}
+
 export function NoticeModal({ notice, onClose }: INoticeModalProps) {
   const { t, i18n } = useTranslation("home");
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -56,7 +98,9 @@ export function NoticeModal({ notice, onClose }: INoticeModalProps) {
             <S.Date dateTime={notice.data_cadastro}>{formatResponsibleDate(notice.data_cadastro, i18n.language)}</S.Date>
           </S.HeaderText>
         </S.Header>
-        <S.Message id="notice-modal-message">{notice.mensagem}</S.Message>
+        <S.Message id="notice-modal-message">
+          <NoticeMessage message={notice.mensagem} />
+        </S.Message>
         <S.Footer>
           <S.CloseButton type="button" onClick={onClose}>
             {t("responsible_notice_close")}

@@ -3,6 +3,7 @@ import { useApi } from "@/data/hooks";
 import { FaEye } from "react-icons/fa";
 import { useStudents } from "../../hook";
 import { StudentService } from "@/data/models";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   data: StudentService.IStudent;
@@ -11,6 +12,8 @@ type Props = {
 export function StudentData({ data }: Props) {
   const { URL_FILES } = useApi();
   const studentsContext = useStudents();
+  const { t } = useTranslation("students");
+  const responsibleName = data.nome_responsavel?.trim();
 
   return (
     <S.Container>
@@ -28,6 +31,7 @@ export function StudentData({ data }: Props) {
         />
       </S.Avatar>
       <S.Name>{data?.nome}</S.Name>
+      {responsibleName ? <S.Unit title={responsibleName}>{t("responsible", { name: responsibleName })}</S.Unit> : null}
       <S.Unit>{data?.descricao}</S.Unit>
     </S.Container>
   );

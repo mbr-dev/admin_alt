@@ -2,16 +2,17 @@ import tw from "tailwind-styled-components";
 
 export const Container = tw.div`
 w-[200px]
-h-dvh
 flex
 flex-col
 pl-4
 py-10
-absolute
+fixed
 z-[1000]
 left-0
 top-[64px]
-bg-mbr-red-10
+bottom-0
+overflow-y-auto
+bg-mbr-red-10/80
 
 landscape:pl-8
 landscape:w-[400px]

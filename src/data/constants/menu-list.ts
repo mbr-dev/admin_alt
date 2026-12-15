@@ -92,7 +92,7 @@ export const MENU_LIST: IMENU_LIST[] = [
         id: 10,
         route: "/sensory-room",
         name: "sensory_room",
-        hierarchy: [UserRole.ADMIN, UserRole.COORDINATOR, UserRole.SECRETARY]
+        hierarchy: [UserRole.SECRETARY]
       },
     ]
   },

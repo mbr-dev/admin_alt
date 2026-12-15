@@ -16,3 +16,4 @@ export { Monitoring } from "./Monitoring";
 export { ChoiceDidactic } from "./Didactic";
 export { Units } from "./Units";
 export { Professionals } from "./Professionals";
+export { SensoryRoom } from "./SensoryRoom";

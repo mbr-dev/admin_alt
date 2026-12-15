@@ -52,6 +52,9 @@ import childRegistration_es from "./childRegistration/es.json";
 import notifications_ptBR from "./notifications/pt-BR.json";
 import notifications_en from "./notifications/en.json";
 import notifications_es from "./notifications/es.json";
+import sensoryRoom_ptBR from "./sensoryRoom/pt-BR.json";
+import sensoryRoom_en from "./sensoryRoom/en.json";
+import sensoryRoom_es from "./sensoryRoom/es.json";
 
 export {
   profile_ptBR,
@@ -108,4 +111,7 @@ export {
   notifications_ptBR,
   notifications_en,
   notifications_es,
+  sensoryRoom_ptBR,
+  sensoryRoom_en,
+  sensoryRoom_es,
 };

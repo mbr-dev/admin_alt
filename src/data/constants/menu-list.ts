@@ -88,6 +88,12 @@ export const MENU_LIST: IMENU_LIST[] = [
         name: "alt_session",
         hierarchy: [UserRole.ADMIN, UserRole.TEACHER, UserRole.COORDINATOR, UserRole.SECRETARY]
       },
+      {
+        id: 10,
+        route: "/sensory-room",
+        name: "sensory_room",
+        hierarchy: [UserRole.ADMIN, UserRole.COORDINATOR, UserRole.SECRETARY]
+      },
     ]
   },
   {

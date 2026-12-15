@@ -20,6 +20,7 @@ export const MainRouter = () => {
       <Route path="/classes" element={<Page.Classes />} />
       <Route path="/units" element={<Page.Units />} />
       <Route path="/professionals" element={<Page.Professionals />} />
+      <Route path="/sensory-room" element={<Page.SensoryRoom />} />
       <Route path="/alt_session" element={<Page.AltSession />} />
       <Route path="/alt_logs" element={<Page.AltLogs />} />
       <Route path="*" element={<Navigate to="/home" />} />

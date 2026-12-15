@@ -21,3 +21,4 @@ export * as ALTDevelopmentNetworkService from "./alt-development-network-service
 export * as HomeService from "./home-service";
 export * as FormService from "./form-service";
 export * as NotificationService from "./notification-service";
+export * as SensoryRoom from "./sensory-room";
